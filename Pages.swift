@@ -82,7 +82,7 @@ extension RootViewController {
         let percent = Int((parts.reduce(0, +) / 3 * 100).rounded())
         dial.addSubview(text("\(percent)%", 32, CGRect(x: 72, y: 92, width: 80, height: 40), style: "Bold", align: .center))
 
-        let tiles = [("дела", "\(done) из \(todos.count)"), ("привычки", "\(kept) из \(habits.count)"),
+        let tiles: [(String, String)] = [("дела", "\(done) из \(todos.count)"), ("привычки", "\(kept) из \(habits.count)"),
                      ("потрачено", money(store.spent(on: Date()))), ("настроение", note.map { moods[$0.mood] } ?? "нет записи")]
         let w = (width - 44) / 2
         for (i, tile) in tiles.enumerated() {
@@ -120,7 +120,7 @@ extension RootViewController {
                 dot.backgroundColor = .white
                 spring(0.5, damping: 0.35, { dot.transform = CGAffineTransform(scaleX: 1.5, y: 1.5) })
                 spring(0.5, delay: 0.2, { dot.transform = .identity }, done: { _ in
-                    if self?.tab == 1 { self?.refresh() }
+                    if self?.section == 1 { self?.refresh() }
                 })
             }
             c.addSubview(check)

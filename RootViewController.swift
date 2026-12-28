@@ -4,7 +4,7 @@ final class RootViewController: UIViewController, UIScrollViewDelegate, UITextFi
     let names = ["сегодня", "дела", "привычки", "деньги", "дневник"]
     let categories = ["еда", "транспорт", "дом", "досуг", "другое"]
     let moods = ["плохо", "так себе", "нормально", "хорошо", "отлично"]
-    var tab = 0
+    var section = 0
     var scroll = Scroll()
     var y: CGFloat = 0
     var width: CGFloat { return view.bounds.width }
@@ -44,7 +44,7 @@ final class RootViewController: UIViewController, UIScrollViewDelegate, UITextFi
 
     // MARK: pages
     func show(_ index: Int, direction: CGFloat) {
-        tab = index
+        section = index
         let old = scroll
         scroll = makeScroll()
         view.insertSubview(scroll, at: 1)
@@ -80,7 +80,7 @@ final class RootViewController: UIViewController, UIScrollViewDelegate, UITextFi
 
     private func render() {
         y = 74
-        [today, todoPage, habitPage, moneyPage, journal][tab]()
+        [today, todoPage, habitPage, moneyPage, journal][section]()
         scroll.contentSize = CGSize(width: width, height: y + 110)
     }
 
@@ -91,7 +91,7 @@ final class RootViewController: UIViewController, UIScrollViewDelegate, UITextFi
         heading.alpha = 1 - min(1, max(0, offset - 40) / 60)
     }
 
-    // MARK: floating tab bar with a draggable lens
+    // MARK: floating section bar with a draggable lens
     private func buildBar() {
         bar.frame = CGRect(x: 12, y: view.bounds.height - 78, width: width - 94, height: 66)
         bar.layer.cornerRadius = 33
@@ -142,18 +142,18 @@ final class RootViewController: UIViewController, UIScrollViewDelegate, UITextFi
 
     func go(_ index: Int) {
         let w = (bar.bounds.width - 10) / 5
-        let direction: CGFloat = index > tab ? 1 : -1
+        let direction: CGFloat = index > section ? 1 : -1
         lens.transform = CGAffineTransform(scaleX: 1.35, y: 0.82)
         spring(0.55, damping: 0.62, {
             self.lens.center.x = 5 + w * (CGFloat(index) + 0.5)
             self.lens.transform = .identity
         })
-        if index != tab { show(index, direction: direction) }
+        if index != section { show(index, direction: direction) }
     }
 
     // MARK: the plus button morphs into the editor
     private func compose() {
-        composing = max(1, tab)
+        composing = max(1, section)
         choice = composing == 4 ? 2 : 0
         dim.frame = view.bounds
         dim.backgroundColor = gray(0, 0.65)
@@ -270,6 +270,6 @@ final class RootViewController: UIViewController, UIScrollViewDelegate, UITextFi
         default: Store.shared.data.notes.append(Note(text: value, mood: choice))
         }
         close()
-        if tab == composing { refresh() } else { go(composing) }
+        if section == composing { refresh() } else { go(composing) }
     }
 }
