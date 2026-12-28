@@ -1,0 +1,33 @@
+name: Kontur
+options:
+  deploymentTarget:
+    iOS: "12.0"
+targets:
+  Kontur:
+    type: application
+    platform: iOS
+    sources:
+      - AppDelegate.swift
+      - Design.swift
+      - Pages.swift
+      - RootViewController.swift
+      - Store.swift
+      - Onest-Bold.ttf
+      - Onest-Medium.ttf
+      - Onest-Regular.ttf
+      - Icon60@2x.png
+      - Icon60@3x.png
+      - LaunchScreen.storyboard
+      - OFL.txt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.kontur
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  Kontur:
+    build:
+      targets:
+        Kontur: all
